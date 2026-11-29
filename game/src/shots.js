@@ -19,12 +19,13 @@ export function applyShot(shot, world) {
     bodies.push(makeBody(type, x, y, w, h, { ...opts, userPlaced: true }));
 
   if (shot === 'build') {
-    b('beam', 158, 568, 118, 18, { angle: 0.02, color: '#9a7b3c' });
-    b('box', 128, 528, 44, 44, { color: '#6b5344' });
-    b('wheel', 210, 578, 22, 22, { color: '#4a4f58' });
-    b('wheel', 248, 578, 22, 22, { color: '#4a4f58' });
-    b('beam', 188, 498, 96, 18, { angle: -0.35, color: '#9a7b3c' });
-    pins.push(makePin(bodies[1], 22, 8, bodies[4], -30, 12));
+    const chassis = makeBody('box', 980, 390, 70, 34, { userPlaced: true, color: '#6b5344' });
+    const w1 = makeBody('wheel', 950, 415, 22, 22, { userPlaced: true, color: '#4a4f58' });
+    const w2 = makeBody('wheel', 1010, 410, 22, 22, { userPlaced: true, color: '#4a4f58' });
+    const beam = makeBody('beam', 990, 360, 100, 16, { userPlaced: true, color: '#9a7b3c', angle: -0.2 });
+    bodies.push(chassis, w1, w2, beam);
+    pins.push(makePin(chassis, -25, 12, w1, 0, 0));
+    pins.push(makePin(chassis, 25, 12, w2, 0, 0));
     return { gravityOn: false, frameDelay: 2, ready: true };
   }
   if (shot === 'motion') {
