@@ -19,10 +19,12 @@ export function applyShot(shot, world) {
     bodies.push(makeBody(type, x, y, w, h, { ...opts, userPlaced: true }));
 
   if (shot === 'build') {
-    b('beam', 170, 540, 120, 18, { angle: 0.05, color: '#9a7b3c' });
-    b('box', 140, 500, 44, 44, { color: '#6b5344' });
-    b('wheel', 220, 560, 22, 22, { color: '#4a4f58' });
-    b('beam', 200, 505, 90, 18, { angle: -0.4, color: '#9a7b3c' });
+    b('beam', 158, 568, 118, 18, { angle: 0.02, color: '#9a7b3c' });
+    b('box', 128, 528, 44, 44, { color: '#6b5344' });
+    b('wheel', 210, 578, 22, 22, { color: '#4a4f58' });
+    b('wheel', 248, 578, 22, 22, { color: '#4a4f58' });
+    b('beam', 188, 498, 96, 18, { angle: -0.35, color: '#9a7b3c' });
+    pins.push(makePin(bodies[1], 22, 8, bodies[4], -30, 12));
     return { gravityOn: false, frameDelay: 2, ready: true };
   }
   if (shot === 'motion') {
@@ -54,17 +56,33 @@ export function applyShot(shot, world) {
     return { gravityOn: true, frameDelay: 4, ready: 'motion' };
   }
   if (shot === 'flight') {
-    b('box', 820, 220, 52, 52, { color: '#6b5344' });
-    b('beam', 850, 180, 110, 16, { angle: 0.8, color: '#9a7b3c' });
-    b('wheel', 790, 250, 22, 22, { color: '#4a4f58' });
-    const pins = world.pins;
-    pins.push(makePin(bodies[0], 0, 0, bodies[1], -40, 20));
-    for (const body of bodies) {
-      body.vx = 5.5;
-      body.vy = -8;
-      body.omega = 3.2;
-    }
-    return { gravityOn: true, frameDelay: 18, ready: 'flight' };
+    const box = makeBody('box', 698, 268, 56, 48, {
+      userPlaced: true,
+      color: '#6b5344',
+      angle: 0.52,
+    });
+    const beam = makeBody('beam', 742, 228, 108, 16, {
+      userPlaced: true,
+      color: '#9a7b3c',
+      angle: 0.95,
+    });
+    const w1 = makeBody('wheel', 662, 296, 22, 22, {
+      userPlaced: true,
+      color: '#4a4f58',
+      angle: 3.8,
+    });
+    const w2 = makeBody('wheel', 728, 302, 22, 22, {
+      userPlaced: true,
+      color: '#4a4f58',
+      angle: -2.6,
+    });
+    bodies.push(box, beam, w1, w2);
+    pins.push(makePin(box, 22, -12, beam, -48, 4));
+    pins.push(makePin(box, -20, 20, w1, 0, 0));
+    pins.push(makePin(box, 16, 22, w2, 0, 0));
+    world.distance = 118;
+    world.resultStasis = true;
+    return { gravityOn: true, frameDelay: 4, ready: 'flight' };
   }
   if (shot === 'result') {
     b('box', 1020, 360, 48, 48, { color: '#5c4030' });
